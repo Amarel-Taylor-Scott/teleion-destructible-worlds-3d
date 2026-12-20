@@ -1,0 +1,107 @@
+{
+  "game_id": "velocity_worlds_3d",
+  "title": "VELOCITY WORLDS 3D",
+  "subtitle": "MULTI-BIOME MOMENTUM PARKOUR & AERIAL FLOW",
+  "default_seed": 42,
+  "engine_grid_cell": "rtx3060_cinematic_60hz",
+  "biomes": [
+    {
+      "id": "glazed_ceramic_sky_sanctuary",
+      "name": "CERAMIC SKY-SANCTUARY",
+      "accentHex": "#ffbe42",
+      "accentColor": [1.0, 0.78, 0.28],
+      "skyTop": [0.06, 0.24, 0.68],
+      "skyMid": [0.22, 0.54, 0.88],
+      "skyHorizon": [0.98, 0.84, 0.62],
+      "abyssColor": [0.12, 0.26, 0.48],
+      "fogColor": [0.64, 0.74, 0.84],
+      "fogDensity": 0.0022,
+      "sunDirection": [0.35, 0.52, 0.78],
+      "sunColor": [1.38, 1.24, 0.98],
+      "sunIntensity": 1.62,
+      "fillDirection": [-0.55, 0.42, -0.72],
+      "fillColor": [0.46, 0.78, 1.0],
+      "fillIntensity": 0.68,
+      "deckTint": [0.97, 0.94, 0.86],
+      "deckMetallic": 0.14,
+      "deckRoughness": 0.16,
+      "deckTexMix": 0.38,
+      "wallTint": [0.96, 0.88, 0.72],
+      "archTint": [0.98, 0.95, 0.88],
+      "pillarTint": [0.92, 0.89, 0.82],
+      "ringColor": [1.0, 0.82, 0.24],
+      "padColor": [0.24, 0.92, 1.0]
+    },
+    {
+      "id": "brushed_titanium_orbital_canyon",
+      "name": "TITANIUM ORBITAL CANYON",
+      "accentHex": "#3eeeff",
+      "accentColor": [0.26, 0.92, 1.0],
+      "skyTop": [0.04, 0.11, 0.26],
+      "skyMid": [0.11, 0.28, 0.48],
+      "skyHorizon": [0.36, 0.64, 0.84],
+      "abyssColor": [0.03, 0.07, 0.16],
+      "fogColor": [0.16, 0.31, 0.48],
+      "fogDensity": 0.0026,
+      "sunDirection": [-0.32, 0.46, 0.82],
+      "sunColor": [1.18, 1.28, 1.44],
+      "sunIntensity": 1.68,
+      "fillDirection": [0.65, 0.32, -0.68],
+      "fillColor": [1.0, 0.64, 0.24],
+      "fillIntensity": 0.65,
+      "deckTint": [0.76, 0.83, 0.92],
+      "deckMetallic": 0.88,
+      "deckRoughness": 0.26,
+      "deckTexMix": 0.72,
+      "wallTint": [0.58, 0.76, 0.92],
+      "archTint": [0.74, 0.82, 0.92],
+      "pillarTint": [0.52, 0.60, 0.72],
+      "ringColor": [0.24, 0.94, 1.0],
+      "padColor": [1.0, 0.68, 0.18]
+    },
+    {
+      "id": "volcanic_glass_prism_spire",
+      "name": "VOLCANIC PRISM SPIRE",
+      "accentHex": "#ff5724",
+      "accentColor": [1.0, 0.36, 0.14],
+      "skyTop": [0.08, 0.03, 0.12],
+      "skyMid": [0.32, 0.09, 0.18],
+      "skyHorizon": [0.92, 0.32, 0.14],
+      "abyssColor": [0.14, 0.03, 0.04],
+      "fogColor": [0.36, 0.12, 0.12],
+      "fogDensity": 0.0028,
+      "sunDirection": [0.24, 0.34, 0.91],
+      "sunColor": [1.52, 0.74, 0.38],
+      "sunIntensity": 1.72,
+      "fillDirection": [-0.58, 0.45, -0.68],
+      "fillColor": [0.66, 0.28, 0.96],
+      "fillIntensity": 0.62,
+      "deckTint": [0.22, 0.18, 0.24],
+      "deckMetallic": 0.42,
+      "deckRoughness": 0.18,
+      "deckTexMix": 0.76,
+      "wallTint": [0.34, 0.16, 0.20],
+      "archTint": [0.26, 0.18, 0.26],
+      "pillarTint": [0.18, 0.14, 0.22],
+      "ringColor": [1.0, 0.42, 0.12],
+      "padColor": [1.0, 0.78, 0.18]
+    }
+  ],
+  "engine_overrides": {
+    "velocityEngine": {
+      "camera": {
+        "baseFovDeg": 66.0,
+        "maxFovDeg": 94.0,
+        "followBack": 8.6,
+        "followUp": 3.5
+      },
+      "track": {
+        "biomeLengthUnits": 300.0
+      },
+      "postprocess": {
+        "bloomIntensity": 0.52,
+        "exposure": 1.16
+      }
+    }
+  }
+}

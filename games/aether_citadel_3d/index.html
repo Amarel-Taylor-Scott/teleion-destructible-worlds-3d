@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER CITADEL 3D | Teleion 3D Engine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #040914;
+      color: #eaf4ff;
+      font-family: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #viewport-shell {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      max-width: 100vw;
+      max-height: 100vh;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(56, 232, 255, 0.24);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #040914;
+    }
+    #gl-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+    #start-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, rgba(8, 24, 38, 0.56), rgba(3, 8, 18, 0.86));
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+    .overlay-card {
+      width: 480px;
+      padding: 32px 34px;
+      border-radius: 14px;
+      background: rgba(6, 16, 28, 0.88);
+      border: 1px solid rgba(56, 232, 255, 0.42);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: #ffbe3b;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 35px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ffffff, #38e8ff, #ffbe3b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(212, 234, 248, 0.84);
+      margin-bottom: 24px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #38e8ff, #1fb8d4);
+      color: #03131b;
+      box-shadow: 0 8px 24px rgba(56, 232, 255, 0.34);
+    }
+    .btn-secondary {
+      background: rgba(54, 245, 158, 0.14);
+      color: #36f59e;
+      border: 1px solid rgba(54, 245, 158, 0.55);
+    }
+    .controls {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: rgba(176, 210, 238, 0.72);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport-shell">
+    <canvas id="gl-canvas" width="1280" height="720"></canvas>
+    <canvas id="stage-canvas" width="1280" height="720"></canvas>
+    <div id="start-overlay">
+      <div class="overlay-card">
+        <div class="kicker">TELEION 3D ENGINE // OBSIDIAN ARENA COMBAT</div>
+        <h1>AETHER CITADEL 3D</h1>
+        <p class="desc">
+          Defend the floating obsidian citadel against escalating waves of flanker stalkers,
+          armored juggernauts, and orbiting plasma spitters with twin cannons, kinetic dash, and Aether Nova.
+        </p>
+        <div class="btn-row">
+          <button class="btn-primary" data-action="manual">Play Manual</button>
+          <button class="btn-secondary" data-action="autopilot">Watch AI Autopilot</button>
+        </div>
+        <div class="controls">WASD: Move  |  Mouse: Aim & Fire  |  Space: Dash  |  E: Nova  |  P: Toggle AI</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

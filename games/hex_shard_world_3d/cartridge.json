@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "gameId": "hex_shard_world_3d",
+  "title": "HEX-SHARD WORLD 3D",
+  "subtitle": "MULTI-KILOMETER LOD & GLAZED CERAMIC / BRUSHED METAL FRACTURE ENGINE",
+  "gridProfile": "rtx3060_hd_60fps",
+  "settlements": [
+    {
+      "id": "solstice_citadel",
+      "label": "SOLSTICE CITADEL",
+      "x": 160.0,
+      "z": -120.0,
+      "elevationOffset": 28.0,
+      "radius": 185.0,
+      "rings": 6,
+      "spireHeight": 92.0,
+      "themeIndex": 0
+    },
+    {
+      "id": "celadon_harbor",
+      "label": "CELADON HARBOR",
+      "x": -520.0,
+      "z": 410.0,
+      "elevationOffset": 18.0,
+      "radius": 165.0,
+      "rings": 5,
+      "spireHeight": 78.0,
+      "themeIndex": 1
+    },
+    {
+      "id": "cobalt_terrace",
+      "label": "COBALT TERRACE",
+      "x": 820.0,
+      "z": -460.0,
+      "elevationOffset": 42.0,
+      "radius": 155.0,
+      "rings": 5,
+      "spireHeight": 84.0,
+      "themeIndex": 2
+    },
+    {
+      "id": "aurelia_riverfront",
+      "label": "AURELIA RIVERFRONT",
+      "x": -710.0,
+      "z": -540.0,
+      "elevationOffset": 34.0,
+      "radius": 150.0,
+      "rings": 5,
+      "spireHeight": 74.0,
+      "themeIndex": 3
+    },
+    {
+      "id": "titanium_ridge",
+      "label": "TITANIUM RIDGE",
+      "x": 580.0,
+      "z": 520.0,
+      "elevationOffset": 22.0,
+      "radius": 145.0,
+      "rings": 4,
+      "spireHeight": 72.0,
+      "themeIndex": 0
+    }
+  ],
+  "materialPalettes": [
+    {
+      "name": "ivory_celadon_titanium",
+      "ceramicHexes": ["#f3efe4", "#8fd3c2", "#2e6ca8", "#e8c48d"],
+      "metalHexes": ["#cfd7df", "#c88c58", "#8d9aa8"],
+      "emissiveHex": "#3ff3ff"
+    },
+    {
+      "name": "celadon_cobalt_copper",
+      "ceramicHexes": ["#78cab8", "#1d5796", "#f0ece2", "#d9825b"],
+      "metalHexes": ["#d49a68", "#c4ced8", "#768799"],
+      "emissiveHex": "#62ffd6"
+    },
+    {
+      "name": "cobalt_porcelain_champagne",
+      "ceramicHexes": ["#265ca3", "#eef2f7", "#6fb4d8", "#d7a86e"],
+      "metalHexes": ["#d8c6a1", "#bcc7d4", "#6e7c8c"],
+      "emissiveHex": "#ffcf5c"
+    },
+    {
+      "name": "terracotta_ivory_bronze",
+      "ceramicHexes": ["#d87a56", "#f2ece1", "#4d9c92", "#e2b86d"],
+      "metalHexes": ["#b9855a", "#cbd3dc", "#7e8690"],
+      "emissiveHex": "#ff9f43"
+    }
+  ],
+  "scoring": {
+    "perHexLayer": 120,
+    "perTriangleShard": 15,
+    "spireBonus": 450,
+    "comboDecaySec": 4.8,
+    "maxCombo": 16
+  },
+  "controls": {
+    "panSpeedBase": 220.0,
+    "zoomMinAltitude": 38.0,
+    "zoomMaxAltitude": 1850.0,
+    "zoomStepRate": 0.14,
+    "manualOrbitSensitivity": 0.0045,
+    "lanceCooldownSec": 0.36,
+    "pulseCooldownSec": 1.15
+  },
+  "autopilot": {
+    "tourCycleSec": 18.0,
+    "overviewAlt": 780.0,
+    "districtAlt": 210.0,
+    "closeupAlt": 68.0,
+    "closeupOrbitRadius": 172.0,
+    "overviewOrbitRadius": 640.0,
+    "strikeIntervalSec": 1.38,
+    "pulseEveryNStrikes": 4,
+    "cameraLerp": 3.4,
+    "targetLerp": 4.6
+  },
+  "hud": {
+    "accentCyan": "#45f2ff",
+    "accentGold": "#ffd166",
+    "accentMint": "#5cf2c2",
+    "accentCoral": "#ff7a6b",
+    "panelBg": "rgba(7, 14, 26, 0.78)",
+    "panelBorder": "rgba(69, 242, 255, 0.36)",
+    "radarRadiusPx": 60,
+    "radarWorldRange": 1450.0
+  }
+}

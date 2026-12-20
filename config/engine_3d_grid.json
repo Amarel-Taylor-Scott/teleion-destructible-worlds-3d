@@ -1,0 +1,423 @@
+{
+  "schema_id": "teleion.engine_3d.grid.v1",
+  "version": "1.0.0",
+  "active_cell": "ultra_bloom_60hz",
+  "ledger": {
+    "generation": 1,
+    "state": "verified",
+    "promoted_cell": "ultra_bloom_60hz"
+  },
+  "axes": {
+    "quality_tier": {
+      "type": "choice",
+      "choices": ["performance_60hz", "balanced_60hz", "ultra_bloom_60hz"]
+    },
+    "bloom_blur_passes": {
+      "type": "integer_range",
+      "low": 1,
+      "high": 6
+    },
+    "max_point_lights": {
+      "type": "integer_range",
+      "low": 4,
+      "high": 8
+    },
+    "camera_fov_deg": {
+      "type": "float_range",
+      "low": 45.0,
+      "high": 95.0
+    },
+    "fog_density": {
+      "type": "float_range",
+      "low": 0.0005,
+      "high": 0.025
+    },
+    "bloom_intensity": {
+      "type": "float_range",
+      "low": 0.0,
+      "high": 2.0
+    },
+    "exposure": {
+      "type": "float_range",
+      "low": 0.5,
+      "high": 2.4
+    }
+  },
+  "bounds": {
+    "camera.fovDeg": { "min": 45.0, "max": 95.0 },
+    "camera.near": { "min": 0.05, "max": 2.0 },
+    "camera.far": { "min": 120.0, "max": 2000.0 },
+    "postprocess.bloomBlurPasses": { "min": 1, "max": 6 },
+    "postprocess.bloomIntensity": { "min": 0.0, "max": 2.0 },
+    "postprocess.bloomThreshold": { "min": 0.25, "max": 2.0 },
+    "postprocess.exposure": { "min": 0.5, "max": 2.4 },
+    "renderer.fogDensity": { "min": 0.0002, "max": 0.03 },
+    "renderer.maxPointLights": { "min": 1, "max": 8 },
+    "timing.fixedDt": { "min": 0.008, "max": 0.0334 },
+    "timing.maxSubSteps": { "min": 1, "max": 8 }
+  },
+  "constraints": [
+    "postprocess.bloomBlurPasses <= 6",
+    "renderer.maxPointLights <= 8",
+    "camera.near < camera.far"
+  ],
+  "cells": {
+    "ultra_bloom_60hz": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "pixelRatioCap": 1.0
+      },
+      "timing": {
+        "fixedDt": 0.0166666667,
+        "maxFrameDt": 0.05,
+        "maxSubSteps": 4,
+        "fpsSmoothingAlpha": 0.14,
+        "defaultFps": 60.0
+      },
+      "spatial": {
+        "hashCellSize": 12.0,
+        "defaultMaxNeighbors": 64,
+        "separationStiffness": 18.0
+      },
+      "camera": {
+        "fovDeg": 62.0,
+        "near": 0.3,
+        "far": 960.0,
+        "boostFovDeltaDeg": 16.0,
+        "fovLerpRate": 8.0,
+        "traumaDecayRate": 2.6,
+        "traumaShakePos": 0.85,
+        "traumaShakeRoll": 0.05,
+        "traumaFreqX": 29.0,
+        "traumaFreqY": 37.0,
+        "traumaFreqR": 23.0
+      },
+      "renderer": {
+        "maxPointLights": 8,
+        "maxInstancesPerBatch": 1024,
+        "preferHalfFloatFbo": true,
+        "preserveDrawingBuffer": true,
+        "clearColor": [0.016, 0.022, 0.052, 1.0],
+        "skyTopColor": [0.022, 0.048, 0.135],
+        "skyMidColor": [0.068, 0.052, 0.175],
+        "skyHorizonColor": [0.22, 0.095, 0.28],
+        "abyssColor": [0.012, 0.016, 0.038],
+        "groundBounceColor": [0.038, 0.058, 0.125],
+        "sunDirection": [0.46, 0.78, -0.42],
+        "sunColor": [1.08, 0.95, 0.88],
+        "sunIntensity": 1.38,
+        "fillDirection": [-0.62, 0.35, 0.7],
+        "fillColor": [0.28, 0.62, 1.0],
+        "fillIntensity": 0.56,
+        "hemisphereIntensity": 0.54,
+        "fogColor": [0.032, 0.044, 0.108],
+        "fogDensity": 0.0034,
+        "fogHeightFalloff": 0.042,
+        "fogHeightBase": -8.0,
+        "pointLightFalloffLinear": 0.032,
+        "pointLightFalloffQuadratic": 0.011,
+        "fresnelPower": 3.0,
+        "fresnelBias": 0.045,
+        "detailGridScale": 0.45,
+        "detailCircuitScale": 1.35,
+        "detailBumpStrength": 0.24,
+        "starDensity": 0.9965,
+        "starBrightness": 1.15
+      },
+      "postprocess": {
+        "bloomEnabled": true,
+        "bloomScale": 0.5,
+        "bloomThreshold": 1.02,
+        "bloomKnee": 0.35,
+        "bloomIntensity": 0.58,
+        "bloomBlurPasses": 3,
+        "bloomBlurStep": 1.25,
+        "exposure": 1.08,
+        "vignetteIntensity": 0.32,
+        "vignetteRadius": 0.74,
+        "vignetteSoftness": 0.52,
+        "chromaticBase": 0.0005,
+        "chromaticBoostScale": 0.0046,
+        "scanlineOpacity": 0.022,
+        "scanlineDensity": 360.0,
+        "acesA": 2.51,
+        "acesB": 0.03,
+        "acesC": 2.43,
+        "acesD": 0.59,
+        "acesE": 0.14,
+        "gamma": 2.2
+      },
+      "audio": {
+        "masterGain": 0.22,
+        "maxEventLog": 2048,
+        "profiles": {
+          "boost": { "freqStart": 160, "freqEnd": 540, "duration": 0.28, "wave": "sawtooth", "gain": 0.32, "noiseMix": 0.18 },
+          "gate": { "freqStart": 520, "freqEnd": 1040, "duration": 0.22, "wave": "triangle", "gain": 0.28, "noiseMix": 0.0 },
+          "fire": { "freqStart": 760, "freqEnd": 185, "duration": 0.09, "wave": "sawtooth", "gain": 0.18, "noiseMix": 0.12 },
+          "hit": { "freqStart": 240, "freqEnd": 75, "duration": 0.11, "wave": "square", "gain": 0.22, "noiseMix": 0.25 },
+          "explosion": { "freqStart": 140, "freqEnd": 32, "duration": 0.36, "wave": "sawtooth", "gain": 0.38, "noiseMix": 0.55 },
+          "shockwave": { "freqStart": 220, "freqEnd": 48, "duration": 0.45, "wave": "sine", "gain": 0.42, "noiseMix": 0.35 },
+          "wave_clear": { "freqStart": 440, "freqEnd": 880, "duration": 0.48, "wave": "triangle", "gain": 0.34, "noiseMix": 0.0 },
+          "overtake": { "freqStart": 380, "freqEnd": 760, "duration": 0.18, "wave": "triangle", "gain": 0.24, "noiseMix": 0.05 },
+          "dash": { "freqStart": 310, "freqEnd": 640, "duration": 0.14, "wave": "sine", "gain": 0.24, "noiseMix": 0.22 }
+        }
+      },
+      "hud": {
+        "padding": 18,
+        "radarRadius": 66,
+        "barWidth": 216,
+        "barHeight": 11,
+        "calloutLifetime": 1.35,
+        "maxCallouts": 4,
+        "fontMono": "'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', monospace",
+        "fontDisplay": "'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif",
+        "accentPrimary": "#38e8ff",
+        "accentSecondary": "#ff4fd8",
+        "accentGold": "#ffbe3b",
+        "accentSuccess": "#36f59e",
+        "accentDanger": "#ff4b6e",
+        "panelBg": "rgba(7, 13, 28, 0.68)",
+        "panelBorder": "rgba(56, 232, 255, 0.36)"
+      }
+    },
+    "balanced_60hz": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "pixelRatioCap": 1.0
+      },
+      "timing": {
+        "fixedDt": 0.0166666667,
+        "maxFrameDt": 0.05,
+        "maxSubSteps": 4,
+        "fpsSmoothingAlpha": 0.14,
+        "defaultFps": 60.0
+      },
+      "spatial": {
+        "hashCellSize": 12.0,
+        "defaultMaxNeighbors": 48,
+        "separationStiffness": 18.0
+      },
+      "camera": {
+        "fovDeg": 62.0,
+        "near": 0.3,
+        "far": 860.0,
+        "boostFovDeltaDeg": 14.0,
+        "fovLerpRate": 8.0,
+        "traumaDecayRate": 2.6,
+        "traumaShakePos": 0.75,
+        "traumaShakeRoll": 0.045,
+        "traumaFreqX": 29.0,
+        "traumaFreqY": 37.0,
+        "traumaFreqR": 23.0
+      },
+      "renderer": {
+        "maxPointLights": 6,
+        "maxInstancesPerBatch": 768,
+        "preferHalfFloatFbo": true,
+        "preserveDrawingBuffer": true,
+        "clearColor": [0.016, 0.022, 0.052, 1.0],
+        "skyTopColor": [0.022, 0.048, 0.135],
+        "skyMidColor": [0.068, 0.052, 0.175],
+        "skyHorizonColor": [0.22, 0.095, 0.28],
+        "abyssColor": [0.012, 0.016, 0.038],
+        "groundBounceColor": [0.038, 0.058, 0.125],
+        "sunDirection": [0.46, 0.78, -0.42],
+        "sunColor": [1.08, 0.95, 0.88],
+        "sunIntensity": 1.35,
+        "fillDirection": [-0.62, 0.35, 0.7],
+        "fillColor": [0.28, 0.62, 1.0],
+        "fillIntensity": 0.52,
+        "hemisphereIntensity": 0.52,
+        "fogColor": [0.032, 0.044, 0.108],
+        "fogDensity": 0.0036,
+        "fogHeightFalloff": 0.042,
+        "fogHeightBase": -8.0,
+        "pointLightFalloffLinear": 0.034,
+        "pointLightFalloffQuadratic": 0.012,
+        "fresnelPower": 3.0,
+        "fresnelBias": 0.045,
+        "detailGridScale": 0.45,
+        "detailCircuitScale": 1.35,
+        "detailBumpStrength": 0.22,
+        "starDensity": 0.9965,
+        "starBrightness": 1.1
+      },
+      "postprocess": {
+        "bloomEnabled": true,
+        "bloomScale": 0.5,
+        "bloomThreshold": 0.78,
+        "bloomKnee": 0.35,
+        "bloomIntensity": 0.85,
+        "bloomBlurPasses": 2,
+        "bloomBlurStep": 1.4,
+        "exposure": 1.15,
+        "vignetteIntensity": 0.28,
+        "vignetteRadius": 0.72,
+        "vignetteSoftness": 0.52,
+        "chromaticBase": 0.0005,
+        "chromaticBoostScale": 0.0048,
+        "scanlineOpacity": 0.02,
+        "scanlineDensity": 360.0,
+        "acesA": 2.51,
+        "acesB": 0.03,
+        "acesC": 2.43,
+        "acesD": 0.59,
+        "acesE": 0.14,
+        "gamma": 2.2
+      },
+      "audio": {
+        "masterGain": 0.22,
+        "maxEventLog": 2048,
+        "profiles": {
+          "boost": { "freqStart": 160, "freqEnd": 540, "duration": 0.28, "wave": "sawtooth", "gain": 0.32, "noiseMix": 0.18 },
+          "gate": { "freqStart": 520, "freqEnd": 1040, "duration": 0.22, "wave": "triangle", "gain": 0.28, "noiseMix": 0.0 },
+          "fire": { "freqStart": 760, "freqEnd": 185, "duration": 0.09, "wave": "sawtooth", "gain": 0.18, "noiseMix": 0.12 },
+          "hit": { "freqStart": 240, "freqEnd": 75, "duration": 0.11, "wave": "square", "gain": 0.22, "noiseMix": 0.25 },
+          "explosion": { "freqStart": 140, "freqEnd": 32, "duration": 0.36, "wave": "sawtooth", "gain": 0.38, "noiseMix": 0.55 },
+          "shockwave": { "freqStart": 220, "freqEnd": 48, "duration": 0.45, "wave": "sine", "gain": 0.42, "noiseMix": 0.35 },
+          "wave_clear": { "freqStart": 440, "freqEnd": 880, "duration": 0.48, "wave": "triangle", "gain": 0.34, "noiseMix": 0.0 },
+          "overtake": { "freqStart": 380, "freqEnd": 760, "duration": 0.18, "wave": "triangle", "gain": 0.24, "noiseMix": 0.05 },
+          "dash": { "freqStart": 310, "freqEnd": 640, "duration": 0.14, "wave": "sine", "gain": 0.24, "noiseMix": 0.22 }
+        }
+      },
+      "hud": {
+        "padding": 18,
+        "radarRadius": 66,
+        "barWidth": 216,
+        "barHeight": 11,
+        "calloutLifetime": 1.35,
+        "maxCallouts": 4,
+        "fontMono": "'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', monospace",
+        "fontDisplay": "'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif",
+        "accentPrimary": "#38e8ff",
+        "accentSecondary": "#ff4fd8",
+        "accentGold": "#ffbe3b",
+        "accentSuccess": "#36f59e",
+        "accentDanger": "#ff4b6e",
+        "panelBg": "rgba(7, 13, 28, 0.68)",
+        "panelBorder": "rgba(56, 232, 255, 0.36)"
+      }
+    },
+    "performance_60hz": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "pixelRatioCap": 1.0
+      },
+      "timing": {
+        "fixedDt": 0.0166666667,
+        "maxFrameDt": 0.05,
+        "maxSubSteps": 3,
+        "fpsSmoothingAlpha": 0.16,
+        "defaultFps": 60.0
+      },
+      "spatial": {
+        "hashCellSize": 14.0,
+        "defaultMaxNeighbors": 32,
+        "separationStiffness": 18.0
+      },
+      "camera": {
+        "fovDeg": 60.0,
+        "near": 0.35,
+        "far": 720.0,
+        "boostFovDeltaDeg": 12.0,
+        "fovLerpRate": 8.0,
+        "traumaDecayRate": 2.6,
+        "traumaShakePos": 0.65,
+        "traumaShakeRoll": 0.04,
+        "traumaFreqX": 29.0,
+        "traumaFreqY": 37.0,
+        "traumaFreqR": 23.0
+      },
+      "renderer": {
+        "maxPointLights": 4,
+        "maxInstancesPerBatch": 512,
+        "preferHalfFloatFbo": false,
+        "preserveDrawingBuffer": true,
+        "clearColor": [0.016, 0.022, 0.052, 1.0],
+        "skyTopColor": [0.022, 0.048, 0.135],
+        "skyMidColor": [0.068, 0.052, 0.175],
+        "skyHorizonColor": [0.22, 0.095, 0.28],
+        "abyssColor": [0.012, 0.016, 0.038],
+        "groundBounceColor": [0.038, 0.058, 0.125],
+        "sunDirection": [0.46, 0.78, -0.42],
+        "sunColor": [1.08, 0.95, 0.88],
+        "sunIntensity": 1.3,
+        "fillDirection": [-0.62, 0.35, 0.7],
+        "fillColor": [0.28, 0.62, 1.0],
+        "fillIntensity": 0.48,
+        "hemisphereIntensity": 0.5,
+        "fogColor": [0.032, 0.044, 0.108],
+        "fogDensity": 0.004,
+        "fogHeightFalloff": 0.042,
+        "fogHeightBase": -8.0,
+        "pointLightFalloffLinear": 0.036,
+        "pointLightFalloffQuadratic": 0.013,
+        "fresnelPower": 3.0,
+        "fresnelBias": 0.045,
+        "detailGridScale": 0.45,
+        "detailCircuitScale": 1.35,
+        "detailBumpStrength": 0.2,
+        "starDensity": 0.9965,
+        "starBrightness": 1.0
+      },
+      "postprocess": {
+        "bloomEnabled": true,
+        "bloomScale": 0.25,
+        "bloomThreshold": 0.85,
+        "bloomKnee": 0.3,
+        "bloomIntensity": 0.75,
+        "bloomBlurPasses": 1,
+        "bloomBlurStep": 1.5,
+        "exposure": 1.12,
+        "vignetteIntensity": 0.25,
+        "vignetteRadius": 0.74,
+        "vignetteSoftness": 0.5,
+        "chromaticBase": 0.0004,
+        "chromaticBoostScale": 0.004,
+        "scanlineOpacity": 0.015,
+        "scanlineDensity": 360.0,
+        "acesA": 2.51,
+        "acesB": 0.03,
+        "acesC": 2.43,
+        "acesD": 0.59,
+        "acesE": 0.14,
+        "gamma": 2.2
+      },
+      "audio": {
+        "masterGain": 0.22,
+        "maxEventLog": 2048,
+        "profiles": {
+          "boost": { "freqStart": 160, "freqEnd": 540, "duration": 0.28, "wave": "sawtooth", "gain": 0.32, "noiseMix": 0.18 },
+          "gate": { "freqStart": 520, "freqEnd": 1040, "duration": 0.22, "wave": "triangle", "gain": 0.28, "noiseMix": 0.0 },
+          "fire": { "freqStart": 760, "freqEnd": 185, "duration": 0.09, "wave": "sawtooth", "gain": 0.18, "noiseMix": 0.12 },
+          "hit": { "freqStart": 240, "freqEnd": 75, "duration": 0.11, "wave": "square", "gain": 0.22, "noiseMix": 0.25 },
+          "explosion": { "freqStart": 140, "freqEnd": 32, "duration": 0.36, "wave": "sawtooth", "gain": 0.38, "noiseMix": 0.55 },
+          "shockwave": { "freqStart": 220, "freqEnd": 48, "duration": 0.45, "wave": "sine", "gain": 0.42, "noiseMix": 0.35 },
+          "wave_clear": { "freqStart": 440, "freqEnd": 880, "duration": 0.48, "wave": "triangle", "gain": 0.34, "noiseMix": 0.0 },
+          "overtake": { "freqStart": 380, "freqEnd": 760, "duration": 0.18, "wave": "triangle", "gain": 0.24, "noiseMix": 0.05 },
+          "dash": { "freqStart": 310, "freqEnd": 640, "duration": 0.14, "wave": "sine", "gain": 0.24, "noiseMix": 0.22 }
+        }
+      },
+      "hud": {
+        "padding": 18,
+        "radarRadius": 66,
+        "barWidth": 216,
+        "barHeight": 11,
+        "calloutLifetime": 1.35,
+        "maxCallouts": 4,
+        "fontMono": "'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', monospace",
+        "fontDisplay": "'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif",
+        "accentPrimary": "#38e8ff",
+        "accentSecondary": "#ff4fd8",
+        "accentGold": "#ffbe3b",
+        "accentSuccess": "#36f59e",
+        "accentDanger": "#ff4b6e",
+        "panelBg": "rgba(7, 13, 28, 0.68)",
+        "panelBorder": "rgba(56, 232, 255, 0.36)"
+      }
+    }
+  }
+}

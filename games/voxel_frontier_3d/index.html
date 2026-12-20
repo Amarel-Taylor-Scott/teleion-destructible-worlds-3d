@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOXEL FRONTIER 3D | Teleion Voxel WebGL2 Engine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #040710;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      color: #eef8ff;
+    }
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #0e1c33 0%, #040710 78%);
+    }
+    #game-canvas {
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      display: block;
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.8);
+      background: #050814;
+      cursor: crosshair;
+    }
+    #start-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: rgba(5, 10, 22, 0.62);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+    .title {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: #48f7ff;
+      text-shadow: 0 0 26px rgba(72, 247, 255, 0.55);
+    }
+    .subtitle {
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: #c8e3f8;
+    }
+    .actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    button {
+      padding: 12px 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(72, 247, 255, 0.55);
+      background: rgba(14, 34, 58, 0.9);
+      color: #eef8ff;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #1ad7f0, #31d477);
+      color: #04101c;
+      border: none;
+    }
+    .controls-hint {
+      font-size: 12px;
+      color: #93b5d1;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+    <div id="start-overlay">
+      <div class="title">VOXEL FRONTIER 3D</div>
+      <div class="subtitle">WEBGL2 CHUNKED VOXEL AO BIOME EXCAVATOR</div>
+      <div class="actions">
+        <button class="primary" id="btn-play">LAUNCH MANUAL</button>
+        <button id="btn-auto">LAUNCH AI HARVESTER</button>
+      </div>
+      <div class="controls-hint">WASD FLY | SPACE/SHIFT ALTITUDE | LMB LASER MINE | RMB PLACE BEACON | P AUTOPILOT</div>
+    </div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

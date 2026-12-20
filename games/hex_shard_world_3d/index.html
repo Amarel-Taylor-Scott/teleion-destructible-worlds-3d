@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEX-SHARD WORLD 3D | Multi-Kilometer LOD &amp; Fracture Engine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #050b16;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      color: #eef8ff;
+    }
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #0f2442 0%, #050b16 80%);
+    }
+    #game-canvas {
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      display: block;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+      background: #07101f;
+      cursor: crosshair;
+    }
+    #start-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: rgba(6, 12, 24, 0.64);
+      backdrop-filter: blur(7px);
+      z-index: 10;
+    }
+    .title {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: #45f2ff;
+      text-shadow: 0 0 28px rgba(69, 242, 255, 0.55);
+    }
+    .subtitle {
+      font-size: 13px;
+      letter-spacing: 2.8px;
+      color: #d4e8f9;
+      text-align: center;
+    }
+    .actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    button {
+      padding: 12px 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(69, 242, 255, 0.55);
+      background: rgba(12, 32, 56, 0.9);
+      color: #eef8ff;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #27d7f4, #5cf2c2);
+      color: #05131f;
+      border: none;
+    }
+    .controls-hint {
+      font-size: 12px;
+      color: #9ec0dc;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+    <div id="start-overlay">
+      <div class="title">HEX-SHARD WORLD 3D</div>
+      <div class="subtitle">4.2 KM DYNAMIC LOD WORLD | GLAZED CERAMIC &amp; BRUSHED METAL HEX-TO-TRIANGLE FRACTURE</div>
+      <div class="actions">
+        <button class="primary" id="btn-play">LAUNCH COMMAND</button>
+        <button id="btn-auto">LAUNCH CINEMATIC AUTOPILOT</button>
+      </div>
+      <div class="controls-hint">WASD PAN | SCROLL / Q-E ZOOM ALTITUDE (1.8 KM TO 40M) | LMB KINETIC LANCE | RMB PULSE | P AUTOPILOT</div>
+    </div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

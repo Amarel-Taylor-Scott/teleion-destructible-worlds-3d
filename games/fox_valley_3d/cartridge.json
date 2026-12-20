@@ -1,0 +1,41 @@
+{
+  "game_id": "fox_valley_3d",
+  "title": "FOX VALLEY 3D",
+  "subtitle": "SUNSET STYLIZED QUADRUPED EXPLORATION",
+  "default_seed": 42,
+  "engine_grid_cell": "rtx3060_cinematic_60hz",
+  "protagonistPalette": {
+    "furPrimary": [0.93, 0.37, 0.12],
+    "furHighlight": [0.99, 0.54, 0.20],
+    "furCream": [0.99, 0.94, 0.85],
+    "furDark": [0.14, 0.11, 0.12],
+    "eyeGlow": [1.0, 0.86, 0.44]
+  },
+  "valleyPalette": {
+    "meadowEmerald": [0.22, 0.54, 0.21],
+    "meadowGold": [0.64, 0.62, 0.20],
+    "autumnRidge": [0.80, 0.43, 0.16],
+    "sunlitPath": [0.76, 0.59, 0.38],
+    "riverBank": [0.72, 0.62, 0.44],
+    "riverBed": [0.18, 0.31, 0.30]
+  },
+  "engine_overrides": {
+    "valleyEngine": {
+      "camera": {
+        "fovDeg": 58.0,
+        "followDist": 10.2,
+        "followHeight": 4.2,
+        "lookAheadDist": 11.0,
+        "lookHeightOffset": 1.65
+      },
+      "atmosphere": {
+        "sunDirection": [0.26, 0.22, 0.94],
+        "sunColor": [1.58, 0.90, 0.46],
+        "sunIntensity": 1.85,
+        "godRayIntensity": 0.62,
+        "bloomIntensity": 0.48,
+        "exposure": 1.22
+      }
+    }
+  }
+}

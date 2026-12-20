@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1.0.0",
+  "gridId": "teleion.expansion.engines_grid.v1",
+  "description": "Domain-agnostic multi-dimensional Configuration Settings Grid for Teleion Voxel 3D, Spatial Swarm RTS, and 2.5D Isometric Partition Engines.",
+  "activeCell": "rtx3060_hd_60fps",
+  "parameterBounds": {
+    "canvasWidth": { "min": 640, "max": 3840, "type": "integer_range" },
+    "canvasHeight": { "min": 360, "max": 2160, "type": "integer_range" },
+    "fixedStepHz": { "min": 30, "max": 240, "type": "integer_range" },
+    "maxFrameDeltaSec": { "min": 0.016, "max": 0.1, "type": "float_range" },
+    "maxSubSteps": { "min": 1, "max": 12, "type": "integer_range" },
+    "voxelChunkSizeX": { "min": 8, "max": 32, "type": "integer_range" },
+    "voxelChunkSizeY": { "min": 24, "max": 96, "type": "integer_range" },
+    "voxelChunkSizeZ": { "min": 8, "max": 32, "type": "integer_range" },
+    "voxelGridChunks": { "min": 3, "max": 12, "type": "integer_range" },
+    "voxelAoStrength": { "min": 0.1, "max": 0.9, "type": "float_range" },
+    "swarmMaxEntities": { "min": 100, "max": 2048, "type": "integer_range" },
+    "swarmSpatialCellSize": { "min": 24, "max": 256, "type": "integer_range" },
+    "swarmMaxNeighbors": { "min": 4, "max": 32, "type": "integer_range" },
+    "isoMapSize": { "min": 24, "max": 96, "type": "integer_range" },
+    "isoTileWidth": { "min": 36, "max": 128, "type": "integer_range" },
+    "isoWallHeightPx": { "min": 20, "max": 96, "type": "integer_range" },
+    "isoFogRevealRadius": { "min": 3.0, "max": 14.0, "type": "float_range" },
+    "audioMasterGain": { "min": 0.0, "max": 1.0, "type": "float_range" },
+    "audioEventCapacity": { "min": 128, "max": 8192, "type": "integer_range" }
+  },
+  "axes": {
+    "renderProfile": {
+      "kind": "choice",
+      "values": ["rtx3060_hd_60fps", "compact_laptop_60fps", "ultra_capture_60fps"]
+    },
+    "lightingTier": {
+      "kind": "choice",
+      "values": ["standard", "cinematic", "ultra"]
+    },
+    "simulationScale": {
+      "kind": "choice",
+      "values": ["medium", "high", "dense"]
+    }
+  },
+  "constraints": [
+    {
+      "id": "substep_budget",
+      "rule": "maxFrameDeltaSec * fixedStepHz <= maxSubSteps + 2"
+    },
+    {
+      "id": "voxel_memory_guard",
+      "rule": "voxelChunkSizeX * voxelChunkSizeY * voxelChunkSizeZ * voxelGridChunks * voxelGridChunks <= 2000000"
+    },
+    {
+      "id": "swarm_query_budget",
+      "rule": "swarmMaxEntities * swarmMaxNeighbors <= 24576"
+    }
+  ],
+  "cells": {
+    "rtx3060_hd_60fps": {
+      "state": "promoted",
+      "display": {
+        "canvasWidth": 1280,
+        "canvasHeight": 720,
+        "pixelRatioCap": 1.0,
+        "backgroundHex": "#05070f"
+      },
+      "timing": {
+        "fixedStepHz": 60,
+        "maxFrameDeltaSec": 0.05,
+        "maxSubSteps": 4,
+        "fpsSmoothingAlpha": 0.14,
+        "defaultSeed": 42
+      },
+      "audio": {
+        "masterGain": 0.22,
+        "eventCapacity": 2048,
+        "minTriggerGapSec": 0.025
+      },
+      "voxel3d": {
+        "camera": {
+          "fovDeg": 64,
+          "nearPlane": 0.15,
+          "farPlane": 260.0,
+          "traumaDecay": 2.4,
+          "traumaPosAmp": 0.35,
+          "traumaFreqX": 31.0,
+          "traumaFreqY": 37.0,
+          "pitchLimitRad": 1.44
+        },
+        "volume": {
+          "chunkSizeX": 16,
+          "chunkSizeY": 42,
+          "chunkSizeZ": 16,
+          "gridChunksX": 6,
+          "gridChunksZ": 6,
+          "waterLevelY": 11,
+          "lavaLevelY": 5,
+          "skyIslandBaseY": 29,
+          "rayStepSize": 0.16,
+          "maxRayDistance": 32.0
+        },
+        "lighting": {
+          "dayCycleSpeed": 0.026,
+          "initialDayPhase": 0.16,
+          "aoCurveStrength": 0.56,
+          "aoFloorFactor": 0.36,
+          "hemisphereMix": 0.38,
+          "fogDensity": 0.0092,
+          "fogStartDist": 24.0,
+          "fogEndDist": 116.0,
+          "waterAlpha": 0.74,
+          "waterWaveSpeed": 2.3,
+          "waterWaveAmp": 0.14,
+          "waterSpecularPow": 42.0,
+          "bevelStrength": 0.12,
+          "grainStrength": 0.055
+        },
+        "fx": {
+          "maxDebrisCubes": 420,
+          "debrisGravity": 24.0,
+          "debrisDrag": 0.985,
+          "debrisBounce": 0.36,
+          "debrisLifeSec": 1.85,
+          "debrisBurstCount": 12,
+          "debrisMinSize": 0.16,
+          "debrisMaxSize": 0.34,
+          "laserBeamWidth": 0.14,
+          "laserPulseFreq": 22.0,
+          "maxHarvestOrbs": 128
+        }
+      },
+      "rtsSim": {
+        "world": {
+          "width": 2560,
+          "height": 1560,
+          "minZoom": 0.50,
+          "maxZoom": 1.65,
+          "defaultZoom": 0.62,
+          "panSpeedPx": 720,
+          "cameraLerp": 5.5,
+          "zoomLerp": 8.0,
+          "traumaDecay": 2.3,
+          "traumaAmpPx": 18.0
+        },
+        "spatialHash": {
+          "cellSize": 64,
+          "neighborQueryRadius": 54,
+          "maxNeighborsSampled": 14,
+          "maxEntities": 640
+        },
+        "flocking": {
+          "separationWeight": 2.55,
+          "alignmentWeight": 1.12,
+          "cohesionWeight": 0.78,
+          "goalSeekWeight": 2.15,
+          "orbitWeight": 1.45,
+          "boundaryTurnMargin": 120,
+          "boundaryTurnForce": 4.2,
+          "dragFactor": 0.96
+        },
+        "rendering": {
+          "maxBeams": 360,
+          "maxProjectiles": 480,
+          "maxParticles": 1400,
+          "maxShockwaves": 48,
+          "shieldHexScale": 7.5,
+          "shieldRadiusMultiplier": 1.42,
+          "shieldHitDecay": 3.2,
+          "beamFadeRate": 4.6,
+          "shockwaveExpandRate": 265.0,
+          "starDensity": 0.95,
+          "nebulaIntensity": 1.08,
+          "planetRadiusFactor": 0.62
+        },
+        "hud": {
+          "minimapWidth": 224,
+          "minimapHeight": 136,
+          "minimapPadding": 16
+        }
+      },
+      "isoRpg": {
+        "projection": {
+          "tileWidth": 68,
+          "tileHeight": 34,
+          "wallHeightPx": 42,
+          "defaultZoom": 0.96,
+          "minZoom": 0.72,
+          "maxZoom": 1.55,
+          "cameraLerpRate": 7.4,
+          "traumaDecay": 2.5,
+          "traumaAmpPx": 15.0
+        },
+        "partition": {
+          "mapCols": 42,
+          "mapRows": 42,
+          "minPartitionSize": 10,
+          "maxPartitionDepth": 5,
+          "minRoomSize": 6,
+          "roomInsetMargin": 1,
+          "corridorWidth": 3,
+          "pillarChance": 0.42
+        },
+        "visibility": {
+          "revealRadiusTiles": 8.8,
+          "revealFadeRate": 6.5,
+          "torchLightRadiusTiles": 6.2,
+          "torchFlickerFreq": 8.4,
+          "torchFlickerAmp": 0.14,
+          "ambientDarknessAlpha": 0.36,
+          "exploredDimAlpha": 0.42
+        },
+        "fx": {
+          "maxParticles": 640,
+          "maxPopups": 96,
+          "maxArcs": 48,
+          "maxRings": 36,
+          "lootBeamHeightPx": 98,
+          "lootBobSpeed": 3.4,
+          "lootBobAmpPx": 5.0
+        },
+        "hud": {
+          "minimapTilePx": 3.8,
+          "minimapPadding": 16
+        }
+      }
+    },
+    "compact_laptop_60fps": {
+      "state": "verified",
+      "display": {
+        "canvasWidth": 1280,
+        "canvasHeight": 720,
+        "pixelRatioCap": 1.0,
+        "backgroundHex": "#05070f"
+      },
+      "timing": {
+        "fixedStepHz": 60,
+        "maxFrameDeltaSec": 0.05,
+        "maxSubSteps": 3,
+        "fpsSmoothingAlpha": 0.16,
+        "defaultSeed": 42
+      },
+      "audio": {
+        "masterGain": 0.2,
+        "eventCapacity": 1024,
+        "minTriggerGapSec": 0.03
+      },
+      "voxel3d": {
+        "camera": {
+          "fovDeg": 64,
+          "nearPlane": 0.15,
+          "farPlane": 220.0,
+          "traumaDecay": 2.4,
+          "traumaPosAmp": 0.3,
+          "traumaFreqX": 31.0,
+          "traumaFreqY": 37.0,
+          "pitchLimitRad": 1.44
+        },
+        "volume": {
+          "chunkSizeX": 16,
+          "chunkSizeY": 36,
+          "chunkSizeZ": 16,
+          "gridChunksX": 5,
+          "gridChunksZ": 5,
+          "waterLevelY": 10,
+          "lavaLevelY": 4,
+          "skyIslandBaseY": 26,
+          "rayStepSize": 0.18,
+          "maxRayDistance": 28.0
+        },
+        "lighting": {
+          "dayCycleSpeed": 0.026,
+          "initialDayPhase": 0.16,
+          "aoCurveStrength": 0.54,
+          "aoFloorFactor": 0.38,
+          "hemisphereMix": 0.38,
+          "fogDensity": 0.0105,
+          "fogStartDist": 20.0,
+          "fogEndDist": 98.0,
+          "waterAlpha": 0.74,
+          "waterWaveSpeed": 2.1,
+          "waterWaveAmp": 0.12,
+          "waterSpecularPow": 36.0,
+          "bevelStrength": 0.11,
+          "grainStrength": 0.05
+        },
+        "fx": {
+          "maxDebrisCubes": 240,
+          "debrisGravity": 24.0,
+          "debrisDrag": 0.985,
+          "debrisBounce": 0.36,
+          "debrisLifeSec": 1.6,
+          "debrisBurstCount": 8,
+          "debrisMinSize": 0.16,
+          "debrisMaxSize": 0.32,
+          "laserBeamWidth": 0.13,
+          "laserPulseFreq": 20.0,
+          "maxHarvestOrbs": 96
+        }
+      },
+      "rtsSim": {
+        "world": {
+          "width": 2400,
+          "height": 1460,
+          "minZoom": 0.52,
+          "maxZoom": 1.55,
+          "defaultZoom": 0.64,
+          "panSpeedPx": 680,
+          "cameraLerp": 5.5,
+          "zoomLerp": 8.0,
+          "traumaDecay": 2.3,
+          "traumaAmpPx": 16.0
+        },
+        "spatialHash": {
+          "cellSize": 64,
+          "neighborQueryRadius": 50,
+          "maxNeighborsSampled": 10,
+          "maxEntities": 560
+        },
+        "flocking": {
+          "separationWeight": 2.5,
+          "alignmentWeight": 1.1,
+          "cohesionWeight": 0.75,
+          "goalSeekWeight": 2.1,
+          "orbitWeight": 1.4,
+          "boundaryTurnMargin": 120,
+          "boundaryTurnForce": 4.2,
+          "dragFactor": 0.96
+        },
+        "rendering": {
+          "maxBeams": 240,
+          "maxProjectiles": 320,
+          "maxParticles": 900,
+          "maxShockwaves": 36,
+          "shieldHexScale": 7.0,
+          "shieldRadiusMultiplier": 1.42,
+          "shieldHitDecay": 3.2,
+          "beamFadeRate": 4.6,
+          "shockwaveExpandRate": 250.0,
+          "starDensity": 0.8,
+          "nebulaIntensity": 1.0,
+          "planetRadiusFactor": 0.6
+        },
+        "hud": {
+          "minimapWidth": 208,
+          "minimapHeight": 128,
+          "minimapPadding": 16
+        }
+      },
+      "isoRpg": {
+        "projection": {
+          "tileWidth": 64,
+          "tileHeight": 32,
+          "wallHeightPx": 40,
+          "defaultZoom": 1.04,
+          "minZoom": 0.74,
+          "maxZoom": 1.5,
+          "cameraLerpRate": 7.4,
+          "traumaDecay": 2.5,
+          "traumaAmpPx": 14.0
+        },
+        "partition": {
+          "mapCols": 38,
+          "mapRows": 38,
+          "minPartitionSize": 9,
+          "maxPartitionDepth": 5,
+          "minRoomSize": 5,
+          "roomInsetMargin": 1,
+          "corridorWidth": 2,
+          "pillarChance": 0.3
+        },
+        "visibility": {
+          "revealRadiusTiles": 6.4,
+          "revealFadeRate": 5.5,
+          "torchLightRadiusTiles": 5.0,
+          "torchFlickerFreq": 8.0,
+          "torchFlickerAmp": 0.13,
+          "ambientDarknessAlpha": 0.42,
+          "exploredDimAlpha": 0.45
+        },
+        "fx": {
+          "maxParticles": 420,
+          "maxPopups": 72,
+          "maxArcs": 36,
+          "maxRings": 28,
+          "lootBeamHeightPx": 90,
+          "lootBobSpeed": 3.2,
+          "lootBobAmpPx": 4.5
+        },
+        "hud": {
+          "minimapTilePx": 3.6,
+          "minimapPadding": 16
+        }
+      }
+    }
+  }
+}

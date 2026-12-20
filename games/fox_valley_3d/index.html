@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOX VALLEY 3D | Teleion Stylized Valley Engine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #14101b;
+      color: #fff6e8;
+      font-family: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #viewport-shell {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      max-width: 100vw;
+      max-height: 100vh;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 184, 77, 0.34);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1a1524;
+    }
+    #gl-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #start-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, rgba(44, 24, 34, 0.56), rgba(18, 12, 24, 0.84));
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+    .overlay-card {
+      width: 490px;
+      padding: 32px 36px;
+      border-radius: 14px;
+      background: rgba(24, 18, 28, 0.88);
+      border: 1px solid rgba(255, 194, 102, 0.48);
+      box-shadow: 0 20px 64px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 240, 210, 0.12);
+      text-align: center;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: #ffb84d;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #fff6e5, #ffb84d, #ff6f3c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(255, 236, 214, 0.86);
+      margin-bottom: 24px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ffb84d, #ff6f3c);
+      color: #1f1108;
+      box-shadow: 0 8px 24px rgba(255, 136, 62, 0.38);
+    }
+    .btn-secondary {
+      background: rgba(105, 240, 174, 0.14);
+      color: #69f0ae;
+      border: 1px solid rgba(105, 240, 174, 0.52);
+    }
+    .controls {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 224, 184, 0.78);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport-shell">
+    <canvas id="gl-canvas" width="1280" height="720"></canvas>
+    <canvas id="stage-canvas" width="1280" height="720"></canvas>
+    <div id="start-overlay">
+      <div class="overlay-card">
+        <div class="kicker">TELEION STYLIZED VALLEY ENGINE // WEBGL2 GOD-RAYS + PBR</div>
+        <h1>FOX VALLEY 3D</h1>
+        <p class="desc">
+          Gallop through golden-emerald autumn meadows, leap over mossy boulders and wooden arch bridges,
+          and dash through floating spirit lanterns under warm volumetric sunset rays.
+        </p>
+        <div class="btn-row">
+          <button class="btn-primary" data-action="manual">Explore Manually</button>
+          <button class="btn-secondary" data-action="autopilot">Watch Fox AI Pilot</button>
+        </div>
+        <div class="controls">WASD / Arrows: Run  |  Space: Leap  |  Shift: Spirit-Dash  |  P: AI Pilot  |  R: Reset</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
