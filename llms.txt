@@ -1,0 +1,12 @@
+# Teleion Destructible Worlds 3D
+
+> Six custom zero-dependency WebGL2 3D engines and seven playable open-source 3D worlds (MIT license): Hex-Shard destructible towns, Wildlands storm survival, Fox Valley, Velocity Worlds parkour, Voxel Frontier, Neon Apex, and Aether Citadel.
+
+## Key Links
+- Repository: https://github.com/Amarel-Taylor-Scott/teleion-destructible-worlds-3d
+- Live Arcade Preview: https://teleion-game-forge.ta-amps.workers.dev/
+- Structured Org Brain Feed: https://raw.githubusercontent.com/Amarel-Taylor-Scott/teleion-destructible-worlds-3d/main/graph/items.jsonl
+
+## Quick Verification
+- Run `python3 tests/verify_repo.py` to validate all 39 JS modules, 11 JSON schemas, and 141 relative asset paths.
+- Zero external runtime dependencies; serves directly from any static HTTP server.
